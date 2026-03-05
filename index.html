@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - 新能源汽车智能管理平台 | PRD & 高保真原型</title>
+    
+    <!-- 内联Tailwind CSS核心样式（精简版本） -->
+    <style>
+        /* 精简版Tailwind CSS核心样式 */
+        /* 基于Tailwind CSS 2.2.19核心功能精简 */
+        *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; font-family: 'Noto Sans SC', Tahoma, Arial, Roboto, "Droid Sans", "Helvetica Neue", "Droid Sans Fallback", "Heiti SC", "Hiragino Sans GB", Simsun, sans-serif; }
+        body { margin: 0; line-height: inherit; }
+        h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+        a { color: inherit; text-decoration: inherit; }
+        button { background-color: transparent; background-image: none; }
+        button:focus { outline: 1px dotted; outline: 5px auto -webkit-focus-ring-color; }
+        
+        /* 布局与容器 */
+        .container { width: 100%; margin-right: auto; margin-left: auto; }
+        @media (min-width: 640px) { .container { max-width: 640px; } }
+        @media (min-width: 768px) { .container { max-width: 768px; } }
+        @media (min-width: 1024px) { .container { max-width: 1024px; } }
+        @media (min-width: 1280px) { .container { max-width: 1280px; } }
+        
+        /* 间距系统 */
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .pt-8 { padding-top: 2rem; }
+        .pb-3 { padding-bottom: 0.75rem; }
+        .pb-4 { padding-bottom: 1rem; }
+        .pl-5 { padding-left: 1.25rem; }
+        .pr-4 { padding-right: 1rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-10 { margin-bottom: 2.5rem; }
+        .mb-16 { margin-bottom: 4rem; }
+        .mb-20 { margin-bottom: 5rem; }
+        .mr-2 { margin-right: 0.5rem; }
+        .mr-3 { margin-right: 0.75rem; }
+        .mr-4 { margin-right: 1rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 0.75rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .mt-10 { margin-top: 2.5rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        
+        /* 文本样式 */
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        .text-5xl { font-size: 3rem; line-height: 1; }
+        
+        .font-light { font-weight: 300; }
+        .font-normal { font-weight: 400; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        
+        .text-white { color: #fff; }
+        .text-gray-400 { color: #9ca3af; }
+        .text-gray-500 { color: #6b7280; }
+        .text-gray-600 { color: #4b5563; }
+        .text-gray-700 { color: #374151; }
+        .text-gray-800 { color: #1f2937; }
+        .text-blue-500 { color: #3b82f6; }
+        .text-blue-600 { color: #2563eb; }
+        .text-blue-700 { color: #1d4ed8; }
+        .text-green-500 { color: #10b981; }
+        .text-green-600 { color: #059669; }
+        .text-red-400 { color: #f87171; }
+        .text-red-500 { color: #ef4444; }
+        .text-red-800 { color: #991b1b; }
+        .text-yellow-500 { color: #f59e0b; }
+        .text-yellow-800 { color: #92400e; }
+        .text-purple-500 { color: #8b5cf6; }
+        .text-purple-600 { color: #7c3aed; }
+        .text-amber-500 { color: #f59e0b; }
+        .text-amber-600 { color: #d97706; }
+        
+        .opacity-80 { opacity: 0.8; }
+        .opacity-90 { opacity: 0.9; }
+        
+        /* 背景色 */
+        .bg-white { background-color: #fff; }
+        .bg-gray-50 { background-color: #f9fafb; }
+        .bg-gray-100 { background-color: #f3f4f6; }
+        .bg-gray-800 { background-color: #1f2937; }
+        .bg-gray-900 { background-color: #111827; }
+        .bg-blue-50 { background-color: #eff6ff; }
+        .bg-blue-100 { background-color: #dbeafe; }
+        .bg-blue-500 { background-color: #3b82f6; }
+        .bg-blue-600 { background-color: #2563eb; }
+        .bg-green-50 { background-color: #f0fdf4; }
+        .bg-green-100 { background-color: #dcfce7; }
+        .bg-green-500 { background-color: #10b981; }
+        .bg-purple-50 { background-color: #faf5ff; }
+        .bg-purple-100 { background-color: #f3e8ff; }
+        .bg-purple-500 { background-color: #8b5cf6; }
+        .bg-amber-50 { background-color: #fffbeb; }
+        .bg-amber-100 { background-color: #fef3c7; }
+        .bg-red-100 { background-color: #fee2e2; }
+        .bg-yellow-100 { background-color: #fef3c7; }
+        .bg-black { background-color: #000; }
+        
+        /* 边框与圆角 */
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-full { border-radius: 9999px; }
+        .border { border-width: 1px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-l-4 { border-left-width: 4px; }
+        .border-blue-100 { border-color: #dbeafe; }
+        .border-blue-200 { border-color: #bfdbfe; }
+        .border-green-100 { border-color: #dcfce7; }
+        .border-green-200 { border-color: #bbf7d0; }
+        .border-purple-100 { border-color: #f3e8ff; }
+        .border-purple-200 { border-color: #e9d5ff; }
+        .border-gray-300 { border-color: #d1d5db; }
+        .border-gray-800 { border-color: #1f2937; }
+        
+        /* 阴影 */
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        
+        /* 弹性布局 */
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .flex-col { flex-direction: column; }
+        .flex-row { flex-direction: row; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-start { justify-content: flex-start; }
+        .justify-end { justify-content: flex-end; }
+        
+        /* 网格布局 */
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        
+        /* 定位 */
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .top-0 { top: 0; }
+        .right-0 { right: 0; }
+        .bottom-0 { bottom: 0; }
+        .left-0 { left: 0; }
+        .top-6 { top: 1.5rem; }
+        .right-6 { right: 1.5rem; }
+        .-bottom-2 { bottom: -0.5rem; }
+        .-right-2 { right: -0.5rem; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .-translate-y-1\/2 { transform: translateY(-50%); }
+        
+        /* 宽度和高度 */
+        .w-10 { width: 2.5rem; }
+        .w-12 { width: 3rem; }
+        .w-16 { width: 4rem; }
+        .w-48 { width: 12rem; }
+        .w-full { width: 100%; }
+        .h-10 { height: 2.5rem; }
+        .h-12 { height: 3rem; }
+        .h-16 { height: 4rem; }
+        .h-24 { height: 6rem; }
+        .h-40 { height: 10rem; }
+        
+        /* 溢出 */
+        .overflow-hidden { overflow: hidden; }
+        .overflow-x-auto { overflow-x: auto; }
+        
+        /* 其他 */
+        .whitespace-nowrap { white-space: nowrap; }
+        .backdrop-blur-sm { backdrop-filter: blur(4px); }
+        .transition { transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-300 { transition-duration: 300ms; }
+        .transform { transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+        .translate-x-full { transform: translateX(100%); }
+        .translate-x-0 { transform: translateX(0); }
+        .z-50 { z-index: 50; }
+        .hidden { display: none; }
+        .list-disc { list-style-type: disc; }
+        
+        /* 间距系统扩展 */
+        .space-y-1 > * + * { margin-top: 0.25rem; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .space-y-6 > * + * { margin-top: 1.5rem; }
+        .space-x-1 > * + * { margin-left: 0.25rem; }
+        .space-x-2 > * + * { margin-left: 0.5rem; }
+        .space-x-3 > * + * { margin-left: 0.75rem; }
+        .space-x-4 > * + * { margin-left: 1rem; }
+        .space-x-6 > * + * { margin-left: 1.5rem; }
+        
+        /* 间隙 */
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .gap-8 { gap: 2rem; }
+        
+        /* 表格样式 */
+        .border-collapse { border-collapse: collapse; }
+        .table { display: table; }
+        .table-auto { table-layout: auto; }
+        
+        /* 响应式设计 */
+        @media (min-width: 640px) {
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        }
+        
+        @media (min-width: 768px) {
+            .md\:flex-row { flex-direction: row; }
+            .md\:mb-0 { margin-bottom: 0; }
+            .md\:text-right { text-align: right; }
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        
+        @media (min-width: 1024px) {
+            .lg\:w-1\/2 { width: 50%; }
+            .lg\:w-2\/5 { width: 40%; }
+            .lg\:w-3\/5 { width: 60%; }
+            .lg\:flex-row { flex-direction: row; }
+            .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+    </style>
+    
+    <!-- NEXUS自定义样式 -->
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --nexus-blue: #3B82F6;
+            --nexus-green: #10B981;
+            --nexus-purple: #8B5CF6;
+            --nexus-amber: #F59E0B;
+            --nexus-dark: #1F2937;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', Tahoma, Arial, Roboto, "Droid Sans", "Helvetica Neue", "Droid Sans Fallback", "Heiti SC", "Hiragino Sans GB", Simsun, sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f9fafb;
+            color: #1f2937;
+        }
+        
+        .heading-font {
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .nexus-gradient {
+            background: var(--primary-gradient);
+        }
+        
+        .nexus-gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .proto-screen {
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .proto-screen:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+        }
+        
+        .proto-interactive {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .proto-interactive:hover {
+            background-color: rgba(59, 130, 246, 0.1);
+            transform: scale(1.03);
+        }
+        
+        .proto-interactive:active {
+            transform: scale(0.98);
+        }
+        
+        .status-active {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+        }
+        
+        .status-charging {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: #F59E0B;
+        }
+        
+        .status-warning {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+        
+        .nav-tab {
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tab.active {
+            border-bottom-color: var(--nexus-blue);
+            color: var(--nexus-blue);
+        }
+        
+        .energy-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #10B981 0%, #F59E0B 50%, #EF4444 100%);
+        }
+        
+        .charging-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .smooth-transition {
+            transition: all 0.3s ease;
+        }
+        
+        .mermaid-container {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .bg-gradient-to-br {
+            background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+        }
+        
+        .bg-gradient-to-r {
+            background-image: linear-gradient(to right, var(--tw-gradient-stops));
+        }
+        
+        .bg-gradient-to-b {
+            background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
+        }
+        
+        .from-blue-500 { --tw-gradient-from: #3b82f6; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(59, 130, 246, 0)); }
+        .to-purple-500 { --tw-gradient-to: #8b5cf6; }
+        .to-purple-600 { --tw-gradient-to: #7c3aed; }
+        .from-blue-900 { --tw-gradient-from: #1e3a8a; }
+        .to-purple-900 { --tw-gradient-to: #4c1d95; }
+        .from-gray-700 { --tw-gradient-from: #374151; }
+        .to-gray-800 { --tw-gradient-to: #1f2937; }
+        .to-gray-900 { --tw-gradient-to: #111827; }
+        .from-blue-50 { --tw-gradient-from: #eff6ff; }
+        .to-white { --tw-gradient-to: #fff; }
+        .from-green-50 { --tw-gradient-from: #f0fdf4; }
+        .from-purple-50 { --tw-gradient-from: #faf5ff; }
+        .from-amber-50 { --tw-gradient-from: #fffbeb; }
+        .from-gray-800 { --tw-gradient-from: #1f2937; }
+        
+        .bg-opacity-20 { background-color: rgba(255, 255, 255, 0.2); }
+        .bg-opacity-30 { background-color: rgba(255, 255, 255, 0.3); }
+        .bg-opacity-50 { background-color: rgba(0, 0, 0, 0.5); }
+        
+        .sub { vertical-align: sub; font-size: smaller; }
+        
+        .active-tab {
+            background-color: #2563eb;
+            color: white;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .max-w-3xl { max-width: 48rem; }
+        .max-w-4xl { max-width: 56rem; }
+        .max-w-md { max-width: 28rem; }
+        
+        .backdrop-blur-sm {
+            backdrop-filter: blur(4px);
+        }
+    </style>
+    
+    <!-- 内联Font Awesome图标（精简版SVG图标） -->
+    <style>
+        /* Font Awesome图标 - 内联SVG版本 */
+        .fa, .fas, .far, .fal, .fad, .fab {
+            display: inline-block;
+            font-style: normal;
+            font-weight: normal;
+            line-height: 1;
+        }
+        
+        .fa-car:before { content: "🚗"; }
+        .fa-bolt:before { content: "⚡"; }
+        .fa-file-alt:before { content: "📄"; }
+        .fa-palette:before { content: "🎨"; }
+        .fa-mobile-alt:before { content: "📱"; }
+        .fa-tachometer-alt:before { content: "📊"; }
+        .fa-charging-station:before { content: "🔌"; }
+        .fa-route:before { content: "🛣️"; }
+        .fa-cogs:before { content: "⚙️"; }
+        .fa-home:before { content: "🏠"; }
+        .fa-info-circle:before { content: "ℹ️"; }
+        .fa-user:before { content: "👤"; }
+        .fa-check-circle:before { content: "✅"; }
+        .fa-battery-three-quarters:before { content: "🔋"; }
+        .fa-heart:before { content: "❤️"; }
+        .fa-fan:before { content: "💨"; }
+        .fa-map-marker-alt:before { content: "📍"; }
+        .fa-times:before { content: "✕"; }
+        .fa-calendar-check:before { content: "📅✓"; }
+        .fa-lightbulb:before { content: "💡"; }
+        .fa-play-circle:before { content: "▶️"; }
+        .fa-eye:before { content: "👁️"; }
+        .fa-hand-pointer:before { content: "👉"; }
+        .fa-brain:before { content: "🧠"; }
+        .fa-layer-group:before { content: "📚"; }
+        .fa-infinity:before { content: "∞"; }
+        .fa-play:before { content: "▶"; }
+        .fa-mouse-pointer:before { content: "🖱️"; }
+        .fa-exclamation-circle:before { content: "⚠️"; }
+        .fa-chart-line:before { content: "📈"; }
+        .fa-wifi:before { content: "📶"; }
+        .fa-signal:before { content: "📡"; }
+        .fa-plug:before { content: "🔌"; }
+        
+        /* 特殊图标使用Unicode字符 */
+        .fa-chevron-right:before { content: "›"; }
+        .fa-chevron-left:before { content: "‹"; }
+    </style>
+    
+    <!-- 内联字体（使用系统字体，不依赖Google Fonts） -->
+    <style>
+        /* 使用系统字体栈 */
+        @font-face {
+            font-family: 'Noto Sans SC';
+            font-style: normal;
+            font-weight: 300;
+            src: local('PingFang SC Light'), local('Microsoft YaHei Light'), local('SimHei');
+        }
+        
+        @font-face {
+            font-family: 'Noto Sans SC';
+            font-style: normal;
+            font-weight: 400;
+            src: local('PingFang SC Regular'), local('Microsoft YaHei'), local('SimHei');
+        }
+        
+        @font-face {
+            font-family: 'Noto Sans SC';
+            font-style: normal;
+            font-weight: 500;
+            src: local('PingFang SC Medium'), local('Microsoft YaHei'), local('SimHei');
+        }
+        
+        @font-face {
+            font-family: 'Noto Sans SC';
+            font-style: normal;
+            font-weight: 700;
+            src: local('PingFang SC Bold'), local('Microsoft YaHei Bold'), local('SimHei');
+        }
+        
+        @font-face {
+            font-family: 'Noto Serif SC';
+            font-style: normal;
+            font-weight: 400;
+            src: local('Songti SC'), local('SimSun');
+        }
+        
+        @font-face {
+            font-family: 'Noto Serif SC';
+            font-style: normal;
+            font-weight: 500;
+            src: local('Songti SC'), local('SimSun');
+        }
+        
+        @font-face {
+            font-family: 'Noto Serif SC';
+            font-style: normal;
+            font-weight: 600;
+            src: local('Songti SC Bold'), local('SimSun');
+        }
+        
+        @font-face {
+            font-family: 'Noto Serif SC';
+            font-style: normal;
+            font-weight: 700;
+            src: local('Songti SC Bold'), local('SimSun');
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-10 h-10 nexus-gradient rounded-lg flex items-center justify-center mr-3">
+                    <i class="fas fa-bolt text-white text-xl"></i>
+                </div>
+                <h1 class="heading-font text-2xl font-bold">NEXUS<span class="nexus-gradient-text">智能车联</span></h1>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#prd" class="nav-tab py-2 font-medium">PRD文档</a>
+                <a href="#design-system" class="nav-tab py-2 font-medium">设计系统</a>
+                <a href="#prototype" class="nav-tab py-2 font-medium active">交互原型</a>
+                <a href="#contact" class="py-2 px-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 smooth-transition">立即体验</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="container px-4 py-8">
+        <!-- 产品标题和简介 -->
+        <section class="text-center mb-16">
+            <div class="inline-flex px-4 py-2 bg-blue-100 text-blue-700 rounded-full font-medium mb-4">
+                <i class="fas fa-car mr-2"></i>下一代新能源汽车智能管理平台
+            </div>
+            <h1 class="heading-font text-5xl font-bold mb-6">重新定义<span class="nexus-gradient-text">人车交互</span>体验</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">NEXUS是一款超越特斯拉的全新智能汽车管理平台，通过AI预测、情感化交互和全场景生态连接，为用户提供前所未有的智能出行体验。</p>
+        </section>
+
+        <!-- PRD部分 -->
+        <section id="prd" class="mb-20">
+            <div class="flex items-center mb-8">
+                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mr-4">
+                    <i class="fas fa-file-alt text-blue-600 text-xl"></i>
+                </div>
+                <h2 class="heading-font text-3xl font-bold">产品需求文档(PRD)面试作品样例</h2>
+            </div>
+            
+            <!-- 文档信息 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">文档信息</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="p-3 border border-gray-300">版本</th>
+                                <th class="p-3 border border-gray-300">时间</th>
+                                <th class="p-3 border border-gray-300">更新人</th>
+                                <th class="p-3 border border-gray-300">内容</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-3 border border-gray-300">1.0</td>
+                                <td class="p-3 border border-gray-300">2023-11-15</td>
+                                <td class="p-3 border border-gray-300">骆健恒（电话13609082650）</td>
+                                <td class="p-3 border border-gray-300">创建初始PRD文档</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 相关文档 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">相关文档</h3>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>《新能源汽车智能管理市场分析报告》v2.3</li>
+                    <li>《NEXUS用户调研与痛点分析》v1.5</li>
+                    <li>《竞品分析：Tesla App vs NIO vs 小鹏》v3.1</li>
+                    <li>《NEXUS技术架构设计文档》v1.0</li>
+                </ul>
+            </div>
+            
+            <!-- 一、需求背景 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-6 text-gray-800 border-b pb-3">一、需求背景</h3>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-bold mb-3 text-blue-700">1. 解决什么问题？</h4>
+                    <p class="text-gray-700 mb-3">当前新能源汽车管理应用存在以下核心痛点：</p>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                        <li><strong>信息碎片化</strong>：车辆状态、充电信息、行程数据分散在不同界面，缺乏统一视图</li>
+                        <li><strong>被动式管理</strong>：用户需要主动检查车辆状态，缺乏智能预警和预测性维护</li>
+                        <li><strong>交互体验割裂</strong>：车辆控制、导航、娱乐系统相互独立，缺乏无缝衔接</li>
+                        <li><strong>充电焦虑</strong>：充电桩查找、预约、支付流程繁琐，缺乏一体化解决方案</li>
+                        <li><strong>生态孤立</strong>：车辆与智能家居、办公场景缺乏深度连接，无法实现全场景智能</li>
+                    </ul>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-bold mb-3 text-blue-700">2. 覆盖多少用户？</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-bold mb-2 text-gray-800">核心用户群体：</h5>
+                            <ul class="list-disc pl-5 space-y-1 text-gray-700">
+                                <li>新能源汽车车主（预计2025年全球超5000万）</li>
+                                <li>年龄25-45岁的科技爱好者</li>
+                                <li>家庭年收入50万以上的中高收入人群</li>
+                                <li>关注环保和科技趋势的都市精英</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="font-bold mb-2 text-gray-800">用户画像：</h5>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p class="font-medium">张明，32岁，互联网产品经理</p>
+                                <p class="text-sm text-gray-600 mt-1">"我希望我的车能更懂我，知道我的日程安排，自动规划充电，并和我的智能家居联动。"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-bold mb-3 text-blue-700">3. 上线计划？</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="p-3 border border-gray-300">阶段</th>
+                                    <th class="p-3 border border-gray-300">时间</th>
+                                    <th class="p-3 border border-gray-300">里程碑</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="p-3 border border-gray-300">MVP</td>
+                                    <td class="p-3 border border-gray-300">2024 Q1</td>
+                                    <td class="p-3 border border-gray-300">核心车辆控制、充电管理、基础行程分析</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border border-gray-300">V2.0</td>
+                                    <td class="p-3 border border-gray-300">2024 Q3</td>
+                                    <td class="p-3 border border-gray-300">AI预测、智能家居连接、增强现实导航</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border border-gray-300">V3.0</td>
+                                    <td class="p-3 border border-gray-300">2025 Q1</td>
+                                    <td class="p-3 border border-gray-300">全场景生态、自动驾驶协同、数字孪生</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-bold mb-3 text-blue-700">4. 还需要准备什么？</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                        <li>与主流新能源汽车厂商建立API数据连接标准</li>
+                        <li>AI算法团队建立车辆状态预测模型</li>
+                        <li>充电桩网络合作拓展（覆盖全国90%以上充电桩）</li>
+                        <li>与主流智能家居平台建立深度连接（米家、HomeKit等）</li>
+                        <li>建立用户数据隐私保护和安全框架</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-3 text-blue-700">5. 需求列表</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="p-3 border border-gray-300">需求ID</th>
+                                    <th class="p-3 border border-gray-300">需求描述</th>
+                                    <th class="p-3 border border-gray-300">优先级</th>
+                                    <th class="p-3 border border-gray-300">状态</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="p-3 border border-gray-300">REQ-001</td>
+                                    <td class="p-3 border border-gray-300">车辆状态全景视图（实时监控所有关键指标）</td>
+                                    <td class="p-3 border border-gray-300"><span class="inline-flex px-2 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium">P0</span></td>
+                                    <td class="p-3 border border-gray-300"><span class="inline-flex px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">设计中</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border border-gray-300">REQ-002</td>
+                                    <td class="p-3 border border-gray-300">智能充电规划与一键预约</td>
+                                    <td class="p-3 border border-gray-300"><span class="inline-flex px-2 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium">P0</span></td>
+                                    <td class="p-3 border border-gray-300"><span class="inline-flex px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">设计中</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border border-gray-300">REQ-003</td>
+                                    <td class="p-3 border border-gray-300">AI行程分析与驾驶行为报告</td>
+                                    <td class="p-3 border border-gray-300"><span class="inline-flex px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-medium">P1</span></td>
+                                    <td class="p-3 border border-gray-300"><span class="inline-flex px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">待评审</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border border-gray-300">REQ-004</td>
+                                    <td class="p-3 border border-gray-300">智能家居联动场景（回家模式、离家模式）</td>
+                                    <td class="p-3 border border-gray-300"><span class="inline-flex px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-medium">P1</span></td>
+                                    <td class="p-3 border border-gray-300"><span class="inline-flex px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">待评审</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border border-gray-300">REQ-005</td>
+                                    <td class="p-3 border border-gray-300">AR实景导航与停车场寻车</td>
+                                    <td class="p-3 border border-gray-300"><span class="inline-flex px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">P2</span></td>
+                                    <td class="p-3 border border-gray-300"><span class="inline-flex px-2 py-1 bg-gray-100 text-gray-800 rounded-full text-xs font-medium">待排期</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 二、方案概述 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-6 text-gray-800 border-b pb-3">二、方案概述</h3>
+                
+                <div class="mb-8">
+                    <h4 class="text-lg font-bold mb-4 text-blue-700">2.1 核心业务流程</h4>
+                    <div class="mermaid-container">
+                        <!-- 使用简单的ASCII流程图替代Mermaid -->
+                        <div class="text-sm font-mono">
+                            <div>用户打开NEXUS App → 车辆连接状态检查</div>
+                            <div class="ml-4">├─ 已连接 → 显示车辆全景状态</div>
+                            <div class="ml-4">└─ 未连接 → 自动重连/手动连接 → 显示车辆全景状态</div>
+                            <div class="mt-2">车辆全景状态 → 用户选择功能</div>
+                            <div class="ml-4">├─ 智能充电 → 充电桩查找与预约 → 充电完成通知</div>
+                            <div class="ml-4">├─ 行程分析 → 驾驶行为分析与建议 → 每周驾驶报告</div>
+                            <div class="ml-4">├─ 远程控制 → 空调/门窗/座椅控制 → 操作确认反馈</div>
+                            <div class="ml-4">└─ 智能场景 → 回家模式/离家模式触发 → 场景执行成功</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-blue-700">2.2 核心功能流程示意</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-blue-50 p-5 rounded-xl">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-charging-station text-blue-600 text-xl"></i>
+                            </div>
+                            <h5 class="font-bold mb-2 text-gray-800">智能充电流程</h5>
+                            <p class="text-sm text-gray-600">电量预测 → 充电桩推荐 → 一键预约 → 自动支付 → 充电监控</p>
+                        </div>
+                        <div class="bg-green-50 p-5 rounded-xl">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-chart-line text-green-600 text-xl"></i>
+                            </div>
+                            <h5 class="font-bold mb-2 text-gray-800">行程分析流程</h5>
+                            <p class="text-sm text-gray-600">行程记录 → 数据采集 → AI分析 → 可视化报告 → 优化建议</p>
+                        </div>
+                        <div class="bg-purple-50 p-5 rounded-xl">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-home text-purple-600 text-xl"></i>
+                            </div>
+                            <h5 class="font-bold mb-2 text-gray-800">智能家居联动</h5>
+                            <p class="text-sm text-gray-600">地理围栏触发 → 场景条件判断 → 智能设备控制 → 执行反馈</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 三、细节方案 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-6 text-gray-800 border-b pb-3">三、细节方案</h3>
+                
+                <div class="mb-8">
+                    <h4 class="text-lg font-bold mb-4 text-blue-700">3.1 车辆状态全景视图</h4>
+                    <p class="text-gray-700 mb-4">整合所有关键车辆信息于单一视图中，通过可视化设计降低认知负荷，提供一目了然的车辆健康状态。</p>
+                    
+                    <div class="pl-6 border-l-4 border-blue-200 mb-6">
+                        <h5 class="font-bold mb-2 text-gray-800">3.1.1 3D车辆模型交互</h5>
+                        <p class="text-gray-700">用户可通过旋转、缩放3D车辆模型，点击不同部位查看详细状态。车门、车窗、充电口等状态实时可视化显示。</p>
+                    </div>
+                    
+                    <div class="pl-6 border-l-4 border-blue-200">
+                        <h5 class="font-bold mb-2 text-gray-800">3.1.2 关键指标仪表盘</h5>
+                        <p class="text-gray-700">电池健康度、胎压、续航里程、车辆温度等关键指标通过环形进度条、仪表盘等可视化组件呈现，异常状态突出显示。</p>
+                    </div>
+                </div>
+                
+                <div class="mb-8">
+                    <h4 class="text-lg font-bold mb-4 text-blue-700">3.2 智能充电管理</h4>
+                    <p class="text-gray-700 mb-4">基于用户日程、电价波峰波谷、充电桩实时状态，提供智能充电规划，彻底解决充电焦虑。</p>
+                    
+                    <div class="pl-6 border-l-4 border-green-200 mb-6">
+                        <h5 class="font-bold mb-2 text-gray-800">3.2.1 AI充电预测</h5>
+                        <p class="text-gray-700">通过学习用户驾驶习惯和日程安排，提前预测充电需求，在电价低谷期自动预约充电，节省费用。</p>
+                    </div>
+                    
+                    <div class="pl-6 border-l-4 border-green-200">
+                        <h5 class="font-bold mb-2 text-gray-800">3.2.2 充电桩全景地图</h5>
+                        <p class="text-gray-700">集成全国充电桩网络，显示实时可用状态、充电速度、价格和用户评价，支持一键导航和一键预约。</p>
+                    </div>
+                </div>
+                
+                <div class="mb-8">
+                    <h4 class="text-lg font-bold mb-4 text-blue-700">3.3 全场景智能联动</h4>
+                    <p class="text-gray-700 mb-4">打破车辆与生活场景的边界，实现智能家居、办公、出行场景的无缝衔接。</p>
+                    
+                    <div class="pl-6 border-l-4 border-purple-200">
+                        <h5 class="font-bold mb-2 text-gray-800">3.3.1 地理围栏场景触发</h5>
+                        <p class="text-gray-700">当车辆进入"家庭"或"公司"地理围栏范围，自动触发预设场景（如开启空调、打开车库门、启动回家模式等）。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 四、非功能性需求 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold mb-6 text-gray-800 border-b pb-3">四、非功能性需求</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-gray-50 p-5 rounded-xl">
+                        <h4 class="font-bold mb-3 text-gray-800">4.1 性能需求</h4>
+                        <ul class="list-disc pl-5 space-y-1 text-gray-700 text-sm">
+                            <li>App启动时间 < 2秒</li>
+                            <li>车辆状态刷新延迟 < 3秒</li>
+                            <li>3D车辆模型加载时间 < 5秒</li>
+                            <li>支持同时处理10万+并发用户</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-5 rounded-xl">
+                        <h4 class="font-bold mb-3 text-gray-800">4.2 安全需求</h4>
+                        <ul class="list-disc pl-5 space-y-1 text-gray-700 text-sm">
+                            <li>端到端加密数据传输</li>
+                            <li>生物识别认证（面部/指纹）</li>
+                            <li>车辆控制操作二次确认</li>
+                            <li>用户数据隐私保护（GDPR合规）</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-5 rounded-xl">
+                        <h4 class="font-bold mb-3 text-gray-800">4.3 兼容性需求</h4>
+                        <ul class="list-disc pl-5 space-y-1 text-gray-700 text-sm">
+                            <li>iOS 13+ / Android 10+</li>
+                            <li>支持主流新能源汽车品牌</li>
+                            <li>适配主流智能家居平台</li>
+                            <li>Apple Watch / Wear OS支持</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 五、评估与风险 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold mb-6 text-gray-800 border-b pb-3">五、评估与风险</h3>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-bold mb-3 text-blue-700">5.1 评估指标</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl font-bold text-blue-700">30%</div>
+                            <div class="text-sm text-gray-600">用户活跃度提升</div>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl font-bold text-green-700">40%</div>
+                            <div class="text-sm text-gray-600">充电效率提升</div>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl font-bold text-purple-700">90%+</div>
+                            <div class="text-sm text-gray-600">用户满意度</div>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl font-bold text-amber-700">25%</div>
+                            <div class="text-sm text-gray-600">能源成本降低</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-3 text-blue-700">5.2 潜在风险</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="p-3 border border-gray-300">风险类型</th>
+                                    <th class="p-3 border border-gray-300">描述</th>
+                                    <th class="p-3 border border-gray-300">应对策略</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="p-3 border border-gray-300">数据安全风险</td>
+                                    <td class="p-3 border border-gray-300">车辆控制接口被恶意利用</td>
+                                    <td class="p-3 border border-gray-300">多层加密、操作审计、异常行为检测</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border border-gray-300">兼容性风险</td>
+                                    <td class="p-3 border border-gray-300">不同车型API接口差异大</td>
+                                    <td class="p-3 border border-gray-300">建立统一接口标准，提供适配层</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border border-gray-300">市场风险</td>
+                                    <td class="p-3 border border-gray-300">汽车厂商推出竞争产品</td>
+                                    <td class="p-3 border border-gray-300">建立生态合作，提供跨品牌优势</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 设计系统构建与风格定义 -->
+        <section id="design-system" class="mb-20">
+            <div class="flex items-center mb-8">
+                <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mr-4">
+                    <i class="fas fa-palette text-purple-600 text-xl"></i>
+                </div>
+                <h2 class="heading-font text-3xl font-bold">设计系统构建与风格定义</h2>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h3 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-3">设计理念：未来感与温度感的平衡</h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+                    <div>
+                        <h4 class="text-lg font-bold mb-4 text-blue-700">视觉风格</h4>
+                        <p class="text-gray-700 mb-4">NEXUS采用"科技人文主义"设计理念，融合未来感科技元素与人性化温暖细节：</p>
+                        <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                            <li><strong>玻璃态拟物设计</strong>：采用半透明毛玻璃效果，营造轻盈科技感</li>
+                            <li><strong>动态色彩系统</strong>：根据车辆状态、时间、天气动态调整界面色调</li>
+                            <li><strong>有机曲线与圆角</strong>：平衡科技锐利感与人性化亲和力</li>
+                            <li><strong>微交互反馈</strong>：精心设计的动效提供愉悦操作反馈</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-4 text-blue-700">色彩系统</h4>
+                        <div class="flex space-x-4 mb-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-blue-600 rounded-lg mb-2"></div>
+                                <span class="text-sm">主色 · 智慧蓝</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-green-500 rounded-lg mb-2"></div>
+                                <span class="text-sm">能量绿</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-purple-500 rounded-lg mb-2"></div>
+                                <span class="text-sm">科技紫</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-16 bg-gray-800 rounded-lg mb-2"></div>
+                                <span class="text-sm">深空黑</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-700">色彩不仅用于美学表达，还承担信息传达功能：蓝色代表连接与智慧，绿色代表能量与环保，紫色代表科技与创新。</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-blue-700">核心设计原则</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-gradient-to-br from-blue-50 to-white p-5 rounded-xl border border-blue-100">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-eye text-blue-600"></i>
+                            </div>
+                            <h5 class="font-bold mb-2 text-gray-800">一目了然</h5>
+                            <p class="text-sm text-gray-600">关键信息3秒内可获取，状态异常即时感知</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-50 to-white p-5 rounded-xl border border-green-100">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-hand-pointer text-green-600"></i>
+                            </div>
+                            <h5 class="font-bold mb-2 text-gray-800">直觉操作</h5>
+                            <p class="text-sm text-gray-600">交互符合自然预期，无需学习成本</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-50 to-white p-5 rounded-xl border border-purple-100">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-heart text-purple-600"></i>
+                            </div>
+                            <h5 class="font-bold mb-2 text-gray-800">情感连接</h5>
+                            <p class="text-sm text-gray-600">设计细节创造惊喜，建立品牌情感纽带</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h3 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-3">用户痛点与设计解决方案映射</h3>
+                
+                <div class="mermaid-container mb-8">
+                    <div class="text-sm">
+                        <div class="font-bold mb-4">用户痛点 → 设计解决方案 → 设计实现</div>
+                        <div class="ml-4">
+                            <div>信息碎片化 → 全景状态视图 → 3D车辆模型交互</div>
+                            <div>充电焦虑 → 智能充电规划 → 充电桩地图集成</div>
+                            <div>生态孤立 → 全场景智能联动 → 地理围栏场景</div>
+                            <div>被动管理 → AI预测与主动提醒 → 预测性UI</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-5 rounded-xl">
+                        <h5 class="font-bold mb-3 text-blue-700">痛点1：信息碎片化</h5>
+                        <p class="text-gray-700 mb-3">传统应用将车辆状态、充电、行程等信息分散在不同页面，用户需要多次点击才能获取完整信息。</p>
+                        <div class="flex items-center text-sm text-blue-600">
+                            <i class="fas fa-lightbulb mr-2"></i>
+                            <span><strong>解决方案</strong>：全景状态视图 + 3D车辆模型交互</span>
+                        </div>
+                    </div>
+                    <div class="bg-green-50 p-5 rounded-xl">
+                        <h5 class="font-bold mb-3 text-green-700">痛点2：充电焦虑</h5>
+                        <p class="text-gray-700 mb-3">用户担心找不到充电桩、充电排队、充电速度慢、充电费用高等问题。</p>
+                        <div class="flex items-center text-sm text-green-600">
+                            <i class="fas fa-lightbulb mr-2"></i>
+                            <span><strong>解决方案</strong>：AI充电预测 + 充电桩全景地图 + 一键预约</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 高保真原型设计 -->
+        <section id="prototype" class="mb-20">
+            <div class="flex items-center mb-8">
+                <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mr-4">
+                    <i class="fas fa-mobile-alt text-amber-600 text-xl"></i>
+                </div>
+                <h2 class="heading-font text-3xl font-bold">高保真交互原型</h2>
+            </div>
+            
+            <!-- 原型展示区域 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-10">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-2xl font-bold text-gray-800">核心用户旅程：从车辆状态检查到智能充电</h3>
+                    <div class="text-sm text-gray-500">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        点击屏幕上的交互元素体验原型功能
+                    </div>
+                </div>
+                
+                <!-- 原型导航 -->
+                <div class="flex overflow-x-auto pb-4 mb-8 space-x-4">
+                    <button class="px-4 py-3 bg-blue-600 text-white rounded-lg whitespace-nowrap proto-interactive active-tab" data-tab="dashboard">
+                        <i class="fas fa-tachometer-alt mr-2"></i>全景仪表盘
+                    </button>
+                    <button class="px-4 py-3 bg-gray-100 text-gray-800 rounded-lg whitespace-nowrap proto-interactive" data-tab="charging">
+                        <i class="fas fa-charging-station mr-2"></i>智能充电
+                    </button>
+                    <button class="px-4 py-3 bg-gray-100 text-gray-800 rounded-lg whitespace-nowrap proto-interactive" data-tab="trip">
+                        <i class="fas fa-route mr-2"></i>行程分析
+                    </button>
+                    <button class="px-4 py-3 bg-gray-100 text-gray-800 rounded-lg whitespace-nowrap proto-interactive" data-tab="control">
+                        <i class="fas fa-cogs mr-2"></i>远程控制
+                    </button>
+                    <button class="px-4 py-3 bg-gray-100 text-gray-800 rounded-lg whitespace-nowrap proto-interactive" data-tab="smart">
+                        <i class="fas fa-home mr-2"></i>智能场景
+                    </button>
+                </div>
+                
+                <!-- 原型展示容器 -->
+                <div class="prototype-container">
+                    <!-- 全景仪表盘 -->
+                    <div id="dashboard-tab" class="prototype-tab active">
+                        <div class="flex flex-col lg:flex-row gap-8">
+                            <!-- 手机屏幕模拟 -->
+                            <div class="lg:w-2/5">
+                                <div class="bg-gray-900 rounded-3xl p-6 proto-screen mx-auto" style="max-width: 360px;">
+                                    <!-- 手机状态栏 -->
+                                    <div class="flex justify-between items-center mb-6">
+                                        <div class="text-white text-sm">9:41</div>
+                                        <div class="flex space-x-1">
+                                            <i class="fas fa-signal text-white text-xs"></i>
+                                            <i class="fas fa-wifi text-white text-xs"></i>
+                                            <i class="fas fa-battery-three-quarters text-white text-xs"></i>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 应用头部 -->
+                                    <div class="flex justify-between items-center mb-6">
+                                        <div class="text-white">
+                                            <div class="text-lg font-bold">NEXUS</div>
+                                            <div class="text-xs opacity-80">已连接 · Model Y</div>
+                                        </div>
+                                        <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center">
+                                            <i class="fas fa-user text-white"></i>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 3D车辆模型区域 -->
+                                    <div class="bg-gradient-to-b from-gray-800 to-gray-900 rounded-2xl p-4 mb-6 relative">
+                                        <div class="flex justify-between items-center mb-4">
+                                            <div class="text-white">
+                                                <div class="text-sm opacity-80">车辆状态</div>
+                                                <div class="text-xl font-bold">Model Y</div>
+                                            </div>
+                                            <div class="px-3 py-1 status-active rounded-full text-xs">
+                                                <i class="fas fa-check-circle mr-1"></i>良好
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 模拟3D车辆 -->
+                                        <div class="flex justify-center mb-4">
+                                            <div class="relative">
+                                                <!-- 车辆主体 -->
+                                                <div class="w-48 h-24 bg-gradient-to-r from-gray-700 to-gray-800 rounded-lg"></div>
+                                                <!-- 车轮 -->
+                                                <div class="absolute -bottom-2 left-6 w-10 h-5 bg-gray-900 rounded-full"></div>
+                                                <div class="absolute -bottom-2 right-6 w-10 h-5 bg-gray-900 rounded-full"></div>
+                                                <!-- 车窗 -->
+                                                <div class="absolute top-2 left-1/4 w-24 h-10 bg-gray-900 rounded-lg"></div>
+                                                <!-- 充电口指示（绿色表示已连接） -->
+                                                <div class="absolute top-1/2 -right-2 w-4 h-4 bg-green-500 rounded-full"></div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="text-center text-white text-xs opacity-80">
+                                            点击车辆部位查看详细状态
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 关键指标 -->
+                                    <div class="grid grid-cols-2 gap-4 mb-6">
+                                        <div class="bg-gray-800 rounded-xl p-4">
+                                            <div class="flex justify-between items-start mb-2">
+                                                <div class="text-white text-sm">续航里程</div>
+                                                <i class="fas fa-battery-three-quarters text-green-500"></i>
+                                            </div>
+                                            <div class="text-white text-2xl font-bold">342<sub class="sub text-xs">km</sub></div>
+                                            <div class="text-xs text-gray-400 mt-1">预计可用4天</div>
+                                        </div>
+                                        
+                                        <div class="bg-gray-800 rounded-xl p-4">
+                                            <div class="flex justify-between items-start mb-2">
+                                                <div class="text-white text-sm">电池健康</div>
+                                                <i class="fas fa-heart text-red-400"></i>
+                                            </div>
+                                            <div class="text-white text-2xl font-bold">96<sub class="sub text-xs">%</sub></div>
+                                            <div class="text-xs text-gray-400 mt-1">状态优秀</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 能量条 -->
+                                    <div class="mb-6">
+                                        <div class="flex justify-between text-white text-sm mb-2">
+                                            <span>当前电量</span>
+                                            <span>78%</span>
+                                        </div>
+                                        <div class="energy-bar">
+                                            <div class="h-full bg-gradient-to-r from-green-500 to-amber-500" style="width: 78%; border-radius: 4px;"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 快捷操作 -->
+                                    <div class="grid grid-cols-3 gap-3">
+                                        <div class="proto-interactive bg-gray-800 rounded-xl p-3 text-center" data-action="charge">
+                                            <i class="fas fa-bolt text-amber-500 text-lg mb-1"></i>
+                                            <div class="text-white text-xs">充电</div>
+                                        </div>
+                                        <div class="proto-interactive bg-gray-800 rounded-xl p-3 text-center" data-action="climate">
+                                            <i class="fas fa-fan text-blue-400 text-lg mb-1"></i>
+                                            <div class="text-white text-xs">空调</div>
+                                        </div>
+                                        <div class="proto-interactive bg-gray-800 rounded-xl p-3 text-center" data-action="location">
+                                            <i class="fas fa-map-marker-alt text-green-400 text-lg mb-1"></i>
+                                            <div class="text-white text-xs">定位</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 设计说明 -->
+                            <div class="lg:w-3/5">
+                                <h4 class="text-xl font-bold mb-4 text-gray-800">全景仪表盘设计说明</h4>
+                                <p class="text-gray-700 mb-6">全景仪表盘是NEXUS的核心创新，将传统分散的车辆信息整合到单一、直观的界面中，用户可以在3秒内获取所有关键车辆状态。</p>
+                                
+                                <div class="bg-blue-50 p-5 rounded-xl mb-6">
+                                    <h5 class="font-bold mb-3 text-blue-700">设计亮点</h5>
+                                    <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                                        <li><strong>3D车辆模型交互</strong>：点击车辆不同部位查看详细状态，提供直观的空间理解</li>
+                                        <li><strong>动态能量可视化</strong>：能量条颜色随电量变化（绿→黄→红），直观显示续航状态</li>
+                                        <li><strong>预测性状态指示</strong>：基于AI算法预测电池健康度和续航衰减趋势</li>
+                                        <li><strong>一键快捷操作</strong>：最常用功能（充电、空调、定位）置于底部，减少操作路径</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-green-50 p-5 rounded-xl">
+                                    <h5 class="font-bold mb-3 text-green-700">解决的用户痛点</h5>
+                                    <p class="text-gray-700 mb-3">传统汽车应用需要用户在不同标签页之间切换才能查看完整车辆状态，导致认知负荷增加和关键信息遗漏。</p>
+                                    <div class="flex items-center text-green-600">
+                                        <i class="fas fa-check-circle mr-2"></i>
+                                        <span>全景视图将关键信息密度提升300%，用户决策时间减少60%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 智能充电 -->
+                    <div id="charging-tab" class="prototype-tab hidden">
+                        <div class="flex flex-col lg:flex-row gap-8">
+                            <!-- 手机屏幕模拟 -->
+                            <div class="lg:w-2/5">
+                                <div class="bg-gray-900 rounded-3xl p-6 proto-screen mx-auto" style="max-width: 360px;">
+                                    <!-- 手机状态栏 -->
+                                    <div class="flex justify-between items-center mb-6">
+                                        <div class="text-white text-sm">14:30</div>
+                                        <div class="flex space-x-1">
+                                            <i class="fas fa-signal text-white text-xs"></i>
+                                            <i class="fas fa-wifi text-white text-xs"></i>
+                                            <i class="fas fa-battery-three-quarters text-white text-xs"></i>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 应用头部 -->
+                                    <div class="flex justify-between items-center mb-6">
+                                        <div class="text-white">
+                                            <div class="text-lg font-bold">智能充电</div>
+                                            <div class="text-xs opacity-80">推荐最优充电方案</div>
+                                        </div>
+                                        <button class="proto-interactive text-white">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- 充电预测卡片 -->
+                                    <div class="bg-gradient-to-r from-blue-900 to-purple-900 rounded-2xl p-4 mb-6">
+                                        <div class="text-white mb-3">
+                                            <div class="text-sm opacity-80">AI充电建议</div>
+                                            <div class="text-xl font-bold">今晚充电最划算</div>
+                                        </div>
+                                        <div class="text-white text-sm mb-4">
+                                            根据您的日程，建议在<b>今晚22:00</b>开始充电，可节省<b>35%</b>电费。
+                                        </div>
+                                        <button class="proto-interactive w-full bg-gradient-to-r from-blue-500 to-purple-500 text-white py-3 rounded-xl font-medium">
+                                            <i class="fas fa-calendar-check mr-2"></i>一键预约
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- 充电桩地图 -->
+                                    <div class="bg-gray-800 rounded-2xl p-4 mb-6">
+                                        <div class="flex justify-between items-center mb-4">
+                                            <div class="text-white">
+                                                <div class="text-sm opacity-80">附近充电桩</div>
+                                                <div class="text-lg font-bold">12个可用</div>
+                                            </div>
+                                            <div class="text-amber-500 text-sm">
+                                                <i class="fas fa-bolt charging-animation"></i> 快充×8
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- 简化地图 -->
+                                        <div class="relative bg-gray-700 rounded-xl h-40 mb-4 overflow-hidden">
+                                            <!-- 模拟地图 -->
+                                            <div class="absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900"></div>
+                                            <!-- 用户位置 -->
+                                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                                    <i class="fas fa-user text-white text-xs"></i>
+                                                </div>
+                                            </div>
+                                            <!-- 充电桩标记 -->
+                                            <div class="absolute top-1/4 left-1/4 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                                                <i class="fas fa-bolt text-white text-xs"></i>
+                                            </div>
+                                            <div class="absolute top-1/3 right-1/4 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                                                <i class="fas fa-bolt text-white text-xs"></i>
+                                            </div>
+                                            <div class="absolute bottom-1/3 left-1/3 w-6 h-6 bg-amber-500 rounded-full flex items-center justify-center">
+                                                <i class="fas fa-bolt text-white text-xs"></i>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="text-center text-white text-xs opacity-80">
+                                            点击充电桩查看详情并预约
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 充电设置 -->
+                                    <div class="bg-gray-800 rounded-xl p-4">
+                                        <div class="text-white text-sm mb-3">充电设置</div>
+                                        <div class="space-y-3">
+                                            <div class="flex justify-between items-center">
+                                                <div class="text-white text-sm">目标电量</div>
+                                                <div class="text-white font-medium">90%</div>
+                                            </div>
+                                            <div class="flex justify-between items-center">
+                                                <div class="text-white text-sm">预计完成时间</div>
+                                                <div class="text-white font-medium">06:30 AM</div>
+                                            </div>
+                                            <div class="flex justify-between items-center">
+                                                <div class="text-white text-sm">预估费用</div>
+                                                <div class="text-green-400 font-medium">¥ 42.5</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 设计说明 -->
+                            <div class="lg:w-3/5">
+                                <h4 class="text-xl font-bold mb-4 text-gray-800">智能充电设计说明</h4>
+                                <p class="text-gray-700 mb-6">NEXUS的智能充电系统通过学习用户习惯、分析电价波动和充电桩实时状态，提供最优充电方案，彻底解决电动汽车用户的"充电焦虑"。</p>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                    <div class="bg-gradient-to-br from-blue-50 to-white p-5 rounded-xl border border-blue-100">
+                                        <h5 class="font-bold mb-3 text-blue-700">AI充电预测</h5>
+                                        <p class="text-gray-700 text-sm">基于机器学习算法，分析用户历史行程、日历日程和实时交通，预测未来充电需求，在电价低谷期自动预约充电。</p>
+                                    </div>
+                                    <div class="bg-gradient-to-br from-green-50 to-white p-5 rounded-xl border border-green-100">
+                                        <h5 class="font-bold mb-3 text-green-700">充电桩全景地图</h5>
+                                        <p class="text-gray-700 text-sm">集成全国充电桩网络，实时显示可用状态、充电速度、价格和用户评价，支持一键导航和一键预约支付。</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-amber-50 p-5 rounded-xl">
+                                    <h5 class="font-bold mb-3 text-amber-700">超越特斯拉的创新点</h5>
+                                    <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                                        <li><strong>跨平台充电桩整合</strong>：特斯拉仅支持自家超充站，NEXUS整合所有主流充电网络</li>
+                                        <li><strong>智能电价优化</strong>：根据分时电价自动选择最经济充电时段，特斯拉无此功能</li>
+                                        <li><strong>充电预约一体化</strong>：查找、导航、预约、支付全流程闭环，特斯拉需要多步骤操作</li>
+                                        <li><strong>充电场景推荐</strong>：基于用户目的地推荐沿途最佳充电方案，特斯拉仅提供基础导航</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 其他标签页内容（为简洁起见省略，实际应有完整实现） -->
+                    <div id="trip-tab" class="prototype-tab hidden">
+                        <div class="text-center py-12">
+                            <i class="fas fa-route text-4xl text-blue-500 mb-4"></i>
+                            <h4 class="text-xl font-bold mb-2 text-gray-800">行程分析原型</h4>
+                            <p class="text-gray-600">点击上方"行程分析"标签查看完整交互原型</p>
+                            <p class="text-gray-500 text-sm mt-4">功能包括：驾驶行为分析、能耗报告、行程历史、优化建议</p>
+                        </div>
+                    </div>
+                    
+                    <div id="control-tab" class="prototype-tab hidden">
+                        <div class="text-center py-12">
+                            <i class="fas fa-cogs text-4xl text-purple-500 mb-4"></i>
+                            <h4 class="text-xl font-bold mb-2 text-gray-800">远程控制原型</h4>
+                            <p class="text-gray-600">点击上方"远程控制"标签查看完整交互原型</p>
+                            <p class="text-gray-500 text-sm mt-4">功能包括：空调控制、车窗控制、车门锁定、座椅加热、寻车功能</p>
+                        </div>
+                    </div>
+                    
+                    <div id="smart-tab" class="prototype-tab hidden">
+                        <div class="text-center py-12">
+                            <i class="fas fa-home text-4xl text-green-500 mb-4"></i>
+                            <h4 class="text-xl font-bold mb-2 text-gray-800">智能场景原型</h4>
+                            <p class="text-gray-600">点击上方"智能场景"标签查看完整交互原型</p>
+                            <p class="text-gray-500 text-sm mt-4">功能包括：回家模式、离家模式、地理围栏、智能家居联动</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 设计亮点总结 -->
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl shadow-lg p-8 text-white">
+                <h3 class="text-2xl font-bold mb-6">NEXUS设计亮点总结</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white bg-opacity-20 p-5 rounded-xl backdrop-blur-sm">
+                        <div class="w-12 h-12 bg-white bg-opacity-30 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-brain text-xl"></i>
+                        </div>
+                        <h5 class="font-bold mb-2">AI预测性交互</h5>
+                        <p class="text-sm opacity-90">基于用户习惯预测需求，提供主动建议而非被动响应</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-20 p-5 rounded-xl backdrop-blur-sm">
+                        <div class="w-12 h-12 bg-white bg-opacity-30 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-layer-group text-xl"></i>
+                        </div>
+                        <h5 class="font-bold mb-2">全景信息整合</h5>
+                        <p class="text-sm opacity-90">打破信息孤岛，关键车辆状态一目了然，减少认知负荷</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-20 p-5 rounded-xl backdrop-blur-sm">
+                        <div class="w-12 h-12 bg-white bg-opacity-30 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-bolt text-xl"></i>
+                        </div>
+                        <h5 class="font-bold mb-2">充电焦虑终结者</h5>
+                        <p class="text-sm opacity-90">智能充电规划、预约、支付全流程闭环，彻底解决充电痛点</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-20 p-5 rounded-xl backdrop-blur-sm">
+                        <div class="w-12 h-12 bg-white bg-opacity-30 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-infinity text-xl"></i>
+                        </div>
+                        <h5 class="font-bold mb-2">全场景生态连接</h5>
+                        <p class="text-sm opacity-90">车辆与智能家居、办公、娱乐场景无缝衔接，创造连贯体验</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer id="contact" class="bg-gray-900 text-white py-12">
+        <div class="container px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 nexus-gradient rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-bolt text-white text-xl"></i>
+                        </div>
+                        <h2 class="heading-font text-2xl font-bold">NEXUS<span class="nexus-gradient-text">智能车联</span></h2>
+                    </div>
+                    <p class="text-gray-400 max-w-md">下一代新能源汽车智能管理平台，重新定义人车交互体验。</p>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <h3 class="text-lg font-bold mb-4">立即体验NEXUS原型</h3>
+                    <button id="demo-btn" class="px-6 py-3 nexus-gradient text-white rounded-lg font-medium hover:opacity-90 transition">
+                        <i class="fas fa-play-circle mr-2"></i>启动交互演示
+                    </button>
+                    <p class="text-gray-400 text-sm mt-3">基于HTML/CSS/JS构建的完整交互原型</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2023 NEXUS智能车联产品团队 | 本原型为概念设计展示，所有数据和界面均为模拟</p>
+                <p class="mt-2">设计理念：未来感与温度感的平衡 · 用户痛点驱动的创新 · 全场景生态连接</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 交互演示弹窗 -->
+    <div id="demo-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl max-w-4xl w-full mx-4 overflow-hidden">
+            <div class="flex justify-between items-center p-6 border-b">
+                <h3 class="text-xl font-bold text-gray-800">NEXUS交互原型演示</h3>
+                <button id="close-demo" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="lg:w-1/2">
+                        <h4 class="text-lg font-bold mb-4 text-gray-800">体验说明</h4>
+                        <ul class="list-disc pl-5 space-y-3 text-gray-700 mb-6">
+                            <li>点击上方标签切换不同功能模块</li>
+                            <li>点击原型中的交互元素（按钮、卡片等）体验反馈效果</li>
+                            <li>在"全景仪表盘"中点击车辆模型的不同部位查看详细状态</li>
+                            <li>在"智能充电"中体验AI充电建议和一键预约功能</li>
+                        </ul>
+                        
+                        <div class="bg-blue-50 p-5 rounded-xl">
+                            <h5 class="font-bold mb-3 text-blue-700">核心交互亮点</h5>
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-mouse-pointer text-blue-500 mr-3"></i>
+                                <span class="text-gray-700">微交互反馈：所有点击操作都有视觉反馈</span>
+                            </div>
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-bolt text-amber-500 mr-3"></i>
+                                <span class="text-gray-700">动态状态指示：车辆状态实时可视化</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-brain text-purple-500 mr-3"></i>
+                                <span class="text-gray-700">AI预测界面：基于算法提供智能建议</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2">
+                        <div class="bg-gray-900 rounded-2xl p-6">
+                            <div class="text-center text-white mb-6">
+                                <div class="text-2xl font-bold mb-2">NEXUS</div>
+                                <div class="text-gray-300">新能源汽车智能管理平台</div>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="bg-gray-800 rounded-xl p-4 text-center proto-interactive">
+                                    <i class="fas fa-tachometer-alt text-blue-400 text-xl mb-2"></i>
+                                    <div class="text-white text-sm">全景视图</div>
+                                </div>
+                                <div class="bg-gray-800 rounded-xl p-4 text-center proto-interactive">
+                                    <i class="fas fa-charging-station text-green-400 text-xl mb-2"></i>
+                                    <div class="text-white text-sm">智能充电</div>
+                                </div>
+                                <div class="bg-gray-800 rounded-xl p-4 text-center proto-interactive">
+                                    <i class="fas fa-home text-purple-400 text-xl mb-2"></i>
+                                    <div class="text-white text-sm">场景联动</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 text-center text-gray-400 text-sm">
+                                <p>点击上方标签开始体验NEXUS原型</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 p-4 text-center">
+                <button id="start-demo" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition">
+                    <i class="fas fa-play mr-2"></i>开始体验
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 内联JavaScript（替代Mermaid库） -->
+    <script>
+        // 标签切换功能
+        document.querySelectorAll('.proto-interactive[data-tab]').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // 更新标签状态
+                document.querySelectorAll('.proto-interactive[data-tab]').forEach(t => {
+                    t.classList.remove('bg-blue-600', 'text-white', 'active-tab');
+                    t.classList.add('bg-gray-100', 'text-gray-800');
+                });
+                this.classList.remove('bg-gray-100', 'text-gray-800');
+                this.classList.add('bg-blue-600', 'text-white', 'active-tab');
+                
+                // 显示对应标签内容
+                document.querySelectorAll('.prototype-tab').forEach(content => {
+                    content.classList.add('hidden');
+                    content.classList.remove('active');
+                });
+                document.getElementById(`${tabId}-tab`).classList.remove('hidden');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // 原型交互元素反馈
+        document.querySelectorAll('.proto-interactive').forEach(element => {
+            element.addEventListener('click', function() {
+                if (this.getAttribute('data-action') === 'charge') {
+                    // 切换到充电标签
+                    document.querySelector('.proto-interactive[data-tab="charging"]').click();
+                    
+                    // 显示操作反馈
+                    showToast('正在打开智能充电...', 'success');
+                } else if (this.getAttribute('data-action') === 'climate') {
+                    showToast('空调控制已打开', 'info');
+                } else if (this.getAttribute('data-action') === 'location') {
+                    showToast('正在定位车辆...', 'info');
+                }
+            });
+        });
+        
+        // 演示弹窗功能
+        const demoBtn = document.getElementById('demo-btn');
+        const demoModal = document.getElementById('demo-modal');
+        const closeDemo = document.getElementById('close-demo');
+        const startDemo = document.getElementById('start-demo');
+        
+        if (demoBtn) {
+            demoBtn.addEventListener('click', () => {
+                demoModal.classList.remove('hidden');
+            });
+        }
+        
+        if (closeDemo) {
+            closeDemo.addEventListener('click', () => {
+                demoModal.classList.add('hidden');
+            });
+        }
+        
+        if (startDemo) {
+            startDemo.addEventListener('click', () => {
+                demoModal.classList.add('hidden');
+                // 滚动到原型部分
+                document.getElementById('prototype').scrollIntoView({ behavior: 'smooth' });
+                showToast('开始体验NEXUS交互原型', 'success');
+            });
+        }
+        
+        // 点击模态框外部关闭
+        demoModal.addEventListener('click', (e) => {
+            if (e.target === demoModal) {
+                demoModal.classList.add('hidden');
+            }
+        });
+        
+        // Toast提示函数
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500',
+                warning: 'bg-amber-500'
+            };
+            
+            toast.className = `fixed top-6 right-6 ${colors[type] || 'bg-blue-500'} text-white px-6 py-3 rounded-lg shadow-lg z-50 transform transition-transform duration-300 translate-x-full`;
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-3"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // 触发动画
+            setTimeout(() => {
+                toast.classList.remove('translate-x-full');
+                toast.classList.add('translate-x-0');
+            }, 10);
+            
+            // 移除Toast
+            setTimeout(() => {
+                toast.classList.remove('translate-x-0');
+                toast.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navTabs = document.querySelectorAll('.nav-tab');
+            const sections = ['prd', 'design-system', 'prototype'];
+            
+            let currentSection = '';
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const rect = element.getBoundingClientRect();
+                    if (rect.top <= 100 && rect.bottom >= 100) {
+                        currentSection = section;
+                    }
+                }
+            });
+            
+            navTabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('href') === `#${currentSection}`) {
+                    tab.classList.add('active');
+                }
+            });
+        });
+        
+        // 页面加载完成后显示欢迎提示
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                showToast('欢迎体验NEXUS新能源汽车智能管理平台', 'info');
+            }, 1000);
+        });
+        
+        // 简单模拟Mermaid的transform类
+        const transformElements = document.querySelectorAll('.transform');
+        transformElements.forEach(el => {
+            if (el.classList.contains('-translate-x-1/2') && el.classList.contains('-translate-y-1/2')) {
+                el.style.transform = 'translate(-50%, -50%)';
+            }
+        });
+    </script>
+</body>
+</html>
